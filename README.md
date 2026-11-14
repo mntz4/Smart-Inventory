@@ -1,6 +1,4 @@
-git clone https://github.com/mntz4/Smart-Inventory.git
-cd Smart-Inventory
-------
+
 
 # 📦 Smart Inventory & Warehouse Management System
 
@@ -42,8 +40,8 @@ A comprehensive Full-Stack inventory management application built with **Python*
 
 1.  **Clone the Repository:**
     ```bash
-    git clone https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME.git
-    cd YOUR_REPO_NAME
+    git clone https://github.com/mntz4/Smart-Inventory.git
+   cd Smart-Inventory
     ```
 
 2.  **Install Dependencies:**
@@ -55,5 +53,6 @@ A comprehensive Full-Stack inventory management application built with **Python*
     ```bash
     python app.py
     ```
-    The app will be available at: `[http://127.0.0.1:5](http://127.0.0.1:5)
+    The app will be available at: http://127.0.0.1:5000
+    
 

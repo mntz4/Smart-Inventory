@@ -41,7 +41,7 @@ A comprehensive Full-Stack inventory management application built with **Python*
 1.  **Clone the Repository:**
     ```bash
     git clone https://github.com/mntz4/Smart-Inventory.git
-   cd Smart-Inventory
+       cd Smart-Inventory
     ```
 
 2.  **Install Dependencies:**

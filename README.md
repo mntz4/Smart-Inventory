@@ -21,8 +21,8 @@ A comprehensive Full-Stack inventory management application built with **Python*
 *   **Low Stock Alerts:** Visual color-coded indicators for products that fall below safety thresholds.
 
 ### 🛡️ Security & Compliance
-*   **User Authentication:** Secure Login/Register system with encrypted passwords (Password Hashing).
-*   **Advanced Audit Log:** Full activity tracking (who changed what and when) for total transparency.
+*   **User Authentication:** Secure Login/Register system with salted password hashing (Werkzeug).
+*   **Advanced Audit Log:** Activity tracking of every insert, update, stock change and deletion (who changed what and when).
 *   **Adaptive Dark Mode:** Theme switching with automatic preference saving via browser cookies.
 
 ---
@@ -41,7 +41,7 @@ A comprehensive Full-Stack inventory management application built with **Python*
 1.  **Clone the Repository:**
     ```bash
     git clone https://github.com/mntz4/Smart-Inventory.git
-       cd Smart-Inventory
+    cd Smart-Inventory
     ```
 
 2.  **Install Dependencies:**
@@ -49,10 +49,17 @@ A comprehensive Full-Stack inventory management application built with **Python*
     pip install -r requirements.txt
     ```
 
-3.  **Run the Application:**
+3.  **Set a secret key (recommended):**
+    ```bash
+    export SECRET_KEY="your-random-secret"   # Windows: set SECRET_KEY=your-random-secret
+    ```
+    Without it, a random key is generated on every start and users are logged out on restart.
+
+4.  **Run the Application:**
     ```bash
     python app.py
     ```
+    For development with auto-reload and debugger: `FLASK_DEBUG=1 python app.py`
     The app will be available at: http://127.0.0.1:5000
     
 

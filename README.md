@@ -8,6 +8,19 @@
 
 A comprehensive Full-Stack inventory management application built with **Python** and **Flask**. This system provides real-time stock tracking, financial planning tools, and data security, serving as a powerful tool for the digital transformation of small to medium-sized enterprises.
 
+## 📸 Screenshots
+
+**Dashboard** – stock value, live profit calculation, audit log and low-stock alerts (red marker)
+![Dashboard](screenshots/dashboard.png)
+
+**Dark mode & live search**
+![Dark mode and live search](screenshots/dark-mode-search.png)
+
+**Login**
+![Login](screenshots/login.png)
+
+---
+
 ## 🌟 Key Features
 
 ### 📈 Financial Control & Analytics

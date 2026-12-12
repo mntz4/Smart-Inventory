@@ -63,11 +63,13 @@
         .in-stock { background: var(--s); }
 
         .qty-controls { display: flex; align-items: center; gap: 10px; margin: 0 20px; padding: 5px 12px; background: var(--bg); border-radius: 20px; }
-        .qty-btn { color: var(--t); text-decoration: none; font-size: 1.2rem; }
+        .qty-btn { color: var(--t); text-decoration: none; font-size: 1.2rem; background: none; border: none; cursor: pointer; padding: 0; }
+        .inline-form { display: inline; margin: 0; }
+        .flash { padding: 12px 15px; margin-bottom: 15px; border-radius: 10px; background: var(--c); border: 1px solid var(--d); color: var(--d); }
         
         .actions { margin-left: auto; display: flex; gap: 15px; }
         .edit-icon { color: var(--p); cursor: pointer; }
-        .delete-icon { color: var(--m); }
+        .delete-icon { color: var(--m); background: none; border: none; cursor: pointer; padding: 0; font-size: 1rem; }
 
         @media (max-width: 768px) { .main-grid { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } }
     </style>
@@ -82,6 +84,10 @@
             <a href="/logout" style="margin-left: 15px; color: var(--d); text-decoration:none; font-weight:bold;">Exit</a>
         </div>
     </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% for message in messages %}<div class="flash">{{ message }}</div>{% endfor %}
+    {% endwith %}
 
     <!-- TOP STATS -->
     <div class="stats-grid">
@@ -107,7 +113,7 @@
     <div class="main-grid">
         <!-- ΦΟΡΜΑ ΔΙΑΧΕΙΡΙΣΗΣ -->
         <section class="glass-panel">
-            <h3 style="margin-bottom:15px;"><i class="fas fa-edit"></i> Iteam Management</h3>
+            <h3 style="margin-bottom:15px;"><i class="fas fa-edit"></i> Item Management</h3>
             <form action="/update_stock" method="POST" class="form-grid">
                 
                 <div class="form-group">
@@ -176,16 +182,22 @@
             </div>
             
             <div class="qty-controls">
-                <a href="/quick_update/{{ item.id }}/sub" class="qty-btn"><i class="fas fa-minus-circle"></i></a>
+                <form method="POST" action="/quick_update/{{ item.id }}/sub" class="inline-form">
+                    <button type="submit" class="qty-btn" title="-1"><i class="fas fa-minus-circle"></i></button>
+                </form>
                 <span style="font-weight:bold; width:30px; text-align:center;">{{ item.qty }}</span>
-                <a href="/quick_update/{{ item.id }}/add" class="qty-btn"><i class="fas fa-plus-circle"></i></a>
+                <form method="POST" action="/quick_update/{{ item.id }}/add" class="inline-form">
+                    <button type="submit" class="qty-btn" title="+1"><i class="fas fa-plus-circle"></i></button>
+                </form>
             </div>
 
             <div style="font-weight:bold; width:80px; text-align:right;">€{{ "{:.2f}".format(item.sell_price) }}</div>
             
             <div class="actions">
-                <i class="fas fa-edit edit-icon" onclick="editItem('{{ item.code }}')"></i>
-                <a href="/delete/{{ item.id }}" onclick="return confirm('Διαγραφή;')" class="delete-icon"><i class="fas fa-trash"></i></a>
+                <i class="fas fa-edit edit-icon" data-code="{{ item.code }}" onclick="editItem(this.dataset.code)"></i>
+                <form method="POST" action="/delete/{{ item.id }}" class="inline-form" onsubmit="return confirm('Διαγραφή;')">
+                    <button type="submit" class="delete-icon" title="Delete"><i class="fas fa-trash"></i></button>
+                </form>
             </div>
         </div>
         {% endfor %}
@@ -231,7 +243,8 @@
 
     async function fetchDetails(code) {
         if(!code) return;
-        const res = await fetch('/get_item_details/' + code);
+        const res = await fetch('/get_item_details/' + encodeURIComponent(code));
+        if(!res.ok) return;
         const data = await res.json();
         if(data.exists) {
             document.getElementById('name').value = data.name;
